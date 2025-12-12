@@ -1,48 +1,27 @@
-const form = document.getElementById("gradeForm");
-const resultBox = document.getElementById("result");
+function calculateGrade() {
+  const math = parseFloat(prompt("Enter Math mark:"));
+  const science = parseFloat(prompt("Enter Science mark:"));
+  const english = parseFloat(prompt("Enter English mark:"));
+  const history = parseFloat(prompt("Enter History mark:"));
+  const geography = parseFloat(prompt("Enter Geography mark:"));
 
-const subjects = ["math", "science", "english", "history", "geography"];
+  const total = math + science + english + history + geography;
+  const average = total / 5;
 
-if (form && resultBox) {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  let grade;
+  if (average >= 90) {
+    grade = "A+";
+  } else if (average >= 80) {
+    grade = "A";
+  } else if (average >= 70) {
+    grade = "B";
+  } else if (average >= 60) {
+    grade = "C";
+  } else if (average >= 50) {
+    grade = "D";
+  } else {
+    grade = "F";
+  }
 
-    // Read and validate marks
-    const marks = subjects.map((key) => {
-      const input = form.elements[key];
-      const value = input ? input.valueAsNumber : NaN;
-      return Number.isFinite(value) ? value : NaN;
-    });
-
-    const invalid = marks.some((mark) => Number.isNaN(mark) || mark < 0 || mark > 100);
-    if (invalid) {
-      showResult("Please enter valid marks between 0 and 100 for all subjects.", true);
-      return;
-    }
-
-    const total = marks.reduce((sum, mark) => sum + mark, 0);
-    const average = total / subjects.length;
-    const grade = calculateGrade(average);
-
-    const message = `Total Marks: ${total}, Average: ${average.toFixed(2)}, Grade: ${grade}`;
-    showResult(message, false);
-  });
+  alert("Total Marks: " + total + "\nAverage: " + average.toFixed(2) + "\nGrade: " + grade);
 }
-
-function calculateGrade(score) {
-  if (score >= 90) return "A+";
-  if (score >= 80) return "A";
-  if (score >= 70) return "B";
-  if (score >= 60) return "C";
-  if (score >= 50) return "D";
-  return "F";
-}
-
-function showResult(message, isError) {
-  resultBox.textContent = message;
-  resultBox.classList.toggle("error", isError);
-  resultBox.style.display = "block";
-}
-
-
-
